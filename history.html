@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>EduTracx - Attendance History</title>
+
+<link rel="stylesheet" href="/static/css/style.css">
+
+<style>
+
+table{
+width:100%;
+border-collapse:collapse;
+margin-top:20px;
+}
+
+th,td{
+padding:10px;
+text-align:center;
+border:1px solid #333;
+}
+
+th{
+background:#00ffd5;
+color:black;
+}
+
+tr:nth-child(even){
+background:#1e1e2f;
+}
+
+.search-box{
+margin-top:20px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>Attendance History</h1>
+
+<!-- SEARCH BAR -->
+
+<div class="search-box">
+
+<input type="text" id="searchInput" placeholder="Search by Roll No or Name..." onkeyup="searchTable()">
+
+</div>
+
+<!-- ATTENDANCE TABLE -->
+
+<table id="historyTable">
+
+<tr>
+
+<th>S.No</th>
+<th>Date</th>
+<th>Hour</th>
+<th>Teacher</th>
+<th>Department</th>
+<th>Year</th>
+<th>Roll No</th>
+<th>Student Name</th>
+<th>Status</th>
+
+</tr>
+
+{% for row in records %}
+
+<tr>
+
+<td>{{ loop.index }}</td>
+
+<td>{{ row[3] }}</td>
+<td>{{ row[4] }}</td>
+<td>{{ row[5] }}</td>
+
+<td>{{ row[1] }}</td>
+<td>{{ row[2] }}</td>
+
+<td>{{ row[6] }}</td>
+<td>{{ row[7] }}</td>
+
+<td>
+{% if row[8] == "Present" %}
+<span style="color:lime">Present</span>
+{% else %}
+<span style="color:red">Absent</span>
+{% endif %}
+</td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+<br>
+
+<a href="/export_attendance">
+<button>Export Excel</button>
+</a>
+
+<br><br>
+
+<a href="/dashboard">
+<button>Back to Dashboard</button>
+</a>
+
+</div>
+
+
+<script>
+
+function searchTable(){
+
+var input = document.getElementById("searchInput");
+var filter = input.value.toUpperCase();
+var table = document.getElementById("historyTable");
+var tr = table.getElementsByTagName("tr");
+
+for (i = 1; i < tr.length; i++) {
+
+td1 = tr[i].getElementsByTagName("td")[6];
+td2 = tr[i].getElementsByTagName("td")[7];
+
+if (td1 || td2) {
+
+txtValue1 = td1.textContent || td1.innerText;
+txtValue2 = td2.textContent || td2.innerText;
+
+if (txtValue1.toUpperCase().indexOf(filter) > -1 ||
+    txtValue2.toUpperCase().indexOf(filter) > -1) {
+
+tr[i].style.display = "";
+
+} else {
+
+tr[i].style.display = "none";
+
+}
+
+}
+
+}
+
+}
+
+</script>
+
+</body>
+
+</html>

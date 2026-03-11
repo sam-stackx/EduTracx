@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>EduTracx - Attendance Manager</title>
+<link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+
+<div class="container">
+<h2>Student Attendance Manager</h2>
+<form method="POST" action="/save_attendance">
+<label>Department</label>
+<select name="dept" required>
+<option value="">Select Department</option>
+<option value="BSc CS">BSc CS</option>
+<option value="BSc IT">BSc IT</option>
+<option value="BSc Electronics">BSc Electronics</option>
+<option value="BCA">BCA</option>
+<option value="BSc Maths CA">BSc Maths CA</option>
+<option value="BSc CS (AI & DS)">BSc CS (AI & DS)</option>
+<option value="BBA">BBA</option>
+<option value="BCom CA">BCom CA</option>
+<option value="BCom PA">BCom PA</option>
+<option value="BCom CS">BCom CS</option>
+<option value="BA English">BA English</option>
+<option value="BSc CDF">BSc CDF</option>
+<option value="MCom CA">MCom CA</option>
+<option value="MSc CS">MSc CS</option>
+<option value="MSc Applied Electronics">MSc Applied Electronics</option>
+
+</select>
+<label>Year</label>
+<select name="year" required>
+<option value="">Select Year</option>
+<option value="1">1</option>
+<option value="2">2</option>
+<option value="3">3</option>
+</select>
+
+<label>Date</label>
+<input type="date" name="date" required>
+
+<label>Hour</label>
+<select name="hour">
+<option value="1">1</option>
+<option value="2">2</option>
+<option value="3">3</option>
+<option value="4">4</option>
+<option value="5">5</option>
+</select>
+
+<label>Teacher Name</label>
+<input type="text" name="teacher" required>
+<table id="studentTable">
+<tr>
+<th>S.No</th><br><br>
+<th>Roll No</th><br><br>
+<th>Student Name</th><br><br>
+<th>Present</th><br><br>
+<th>Absent</th><br><br>
+</tr>
+<tr>
+<td>1</td>
+<td>
+<input type="text" name="roll"><br><br>
+</td>
+<td>
+<input type="text" name="name"><br><br>
+</td>
+<td>
+<input type="radio" name="status" value="Present"><br><br>
+</td>
+<td>
+<input type="radio" name="status" value="Absent"><br><br>
+</td>
+</tr>
+</table>
+<br>
+<button type="button" onclick="addRow()">Add Student</button>
+<br><br>
+<button type="button" onclick="markAllPresent()">Mark All Present</button>
+<button type="submit">Save Attendance</button>
+</form>
+<br>
+<a href="/history">
+<button>View History</button>
+</a>
+<br><br>
+<a href="/dashboard">
+<button>Back</button>
+</a>
+</div>
+<script>
+
+function addRow() {
+
+    var table = document.getElementById("studentTable");
+    var rowCount = table.rows.length;
+
+    var row = table.insertRow(rowCount);
+
+    row.innerHTML = `
+        <td>${rowCount}</td>
+
+        <td>
+            <input type="text" name="roll">
+        </td>
+
+        <td>
+            <input type="text" name="name">
+        </td>
+
+        <td>
+            <input type="radio" name="status${rowCount}" value="Present">
+        </td>
+
+        <td>
+            <input type="radio" name="status${rowCount}" value="Absent">
+        </td>
+    `;
+}
+
+</script>
+<script>
+
+function markAllPresent(){
+
+var radios = document.querySelectorAll('input[type="radio"][value="Present"]');
+
+radios.forEach(function(radio){
+radio.checked = true;
+});
+
+}
+
+</script>
+</body>
+
+</html>
